@@ -24,6 +24,8 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
   spec.required_ruby_version = '>= 3.2.0'
 
+  # additionals patches Deface (DefaceOverridePatch, DefaceSlimConverterPatch):
+  # check both before raising this version
   spec.add_dependency 'deface', '1.9.0'
   spec.add_dependency 'rails'
 end
