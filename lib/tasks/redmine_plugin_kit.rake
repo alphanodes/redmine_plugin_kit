@@ -45,8 +45,7 @@ namespace :redmine_plugin_kit do
     if name == 'redmine'
       Setting[setting.to_sym] = value
     else
-      plugin_name = :"plugin_#{name}"
-      Setting[plugin_name] = RedminePluginKit.plugin_settings_with Setting[plugin_name], setting, value
+      RedminePluginKit.write_plugin_setting name, setting, value
     end
   end
 
@@ -72,9 +71,8 @@ namespace :redmine_plugin_kit do
     if name == 'redmine'
       puts Setting.send(setting)
     else
-      plugin_name = :"plugin_#{name}"
-      plugin_settings = Setting[plugin_name]
-      puts plugin_settings.with_indifferent_access[setting] if plugin_settings.is_a? Hash
+      value = RedminePluginKit.read_plugin_setting name, setting
+      puts value unless value.nil?
     end
   end
 
